@@ -54,8 +54,8 @@ drag-and-drop, quality control, and a modern dark/light UI.
 
 ```bash
 # Clone the repo
-git clone https://github.com/gentleman-programming/imagen-converter.git
-cd imagen-converter
+git clone https://github.com/SrKleyner/image-formater.git
+cd image-formater
 
 # Create and activate a virtual environment
 python -m venv .venv
@@ -93,7 +93,7 @@ This launches the GUI window. No arguments needed.
 
 ### Use the pre-built .exe
 
-Download `Imagen Converter.exe` from the [Releases](https://github.com/gentleman-programming/imagen-converter/releases) page (or build it yourself — see below).
+Download `Imagen Converter.exe` from the [Releases](https://github.com/SrKleyner/image-formater/releases) page (or build it yourself — see below).
 
 Double-click the `.exe` to launch. No Python installation required. The first
 launch may take a few seconds while the self-extracting archive unpacks.

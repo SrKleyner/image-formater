@@ -78,6 +78,12 @@ class ImagenConverterApp:
         # --- Batch runner ---
         self._runner: BatchRunner | None = None
         self._worker_thread: threading.Thread | None = None
+        
+        # --- Active conversion references ---
+        # Store the progress_frame and convert_btn for the CURRENT conversion
+        # so drain loop uses the correct ones regardless of tab switching
+        self._active_progress_frame: ProgressFrame | None = None
+        self._active_convert_btn: ctk.CTkButton | None = None
 
         # --- Build UI ---
         self._build_ui()
@@ -244,6 +250,10 @@ class ImagenConverterApp:
 
         # Disable convert button while running
         convert_btn.configure(state="disabled")
+        
+        # Store references for drain loop (fixes tab-switching bug)
+        self._active_progress_frame = progress_frame
+        self._active_convert_btn = convert_btn
 
         # Create runner and start worker thread
         self._runner = BatchRunner(files, opts)
@@ -269,14 +279,15 @@ class ImagenConverterApp:
         Re-schedules itself every DRAIN_INTERVAL_MS while the runner
         is active or events are in the queue.
         """
-        # Determine which progress frame is visible
-        current_tab = self._tabview.get()
-        if current_tab == "Batch":
-            progress_frame = self._batch_progress
-            convert_btn = self._batch_convert_btn
-        else:
-            progress_frame = self._single_progress
-            convert_btn = self._single_convert_btn
+        # Use the stored references from when conversion started
+        # This fixes the tab-switching bug where events were lost
+        if self._active_progress_frame is None or self._active_convert_btn is None:
+            # No active conversion, just re-schedule to keep checking
+            self._root.after(DRAIN_INTERVAL_MS, self._drain_queue)
+            return
+        
+        progress_frame = self._active_progress_frame
+        convert_btn = self._active_convert_btn
 
         # Drain all available events
         had_events = False
@@ -289,6 +300,9 @@ class ImagenConverterApp:
                 # Re-enable convert button on terminal events
                 if event.kind in ("batch_completed", "batch_cancelled"):
                     self._root.after(0, lambda b=convert_btn: b.configure(state="normal"))
+                    # Clear active references since conversion is done
+                    self._active_progress_frame = None
+                    self._active_convert_btn = None
 
             except queue.Empty:
                 break
