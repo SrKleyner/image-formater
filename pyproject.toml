@@ -1,0 +1,34 @@
+[project]
+name = "imagen-converter"
+version = "1.0.0"
+description = "Desktop image format converter — single and batch conversion with Pillow"
+requires-python = ">=3.12"
+authors = [{ name = "Gentleman Programming" }]
+license = { text = "MIT" }
+readme = "README.md"
+dependencies = [
+    "Pillow>=12.0",
+    "customtkinter>=6.0",
+    "tkinterdnd2>=0.4",
+    "darkdetect>=0.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src", "src.core", "src.gui", "src.utils", "src.batch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.coverage.run]
+source = ["src"]
