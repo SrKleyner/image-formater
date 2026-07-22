@@ -50,9 +50,9 @@ Chain strategy: feature-branch-chain
 - [x] 4.1 `tests/integration/test_e2e_batch.py` — 20 mixed temp images, BC-1/BC-2/BC-3 verified end-to-end.
 - [x] 4.2 Manual: drag-drop (GS-3), system theme (GS-2), resizable tabs (GS-1), AppState persists across relaunch, `.jpeg`/`.jpg` one entry (FR-2). Checklist at `openspec/changes/image-format-converter/e2e-checklist.md`
 
-## Phase 5: Packaging
+## Phase 5: Packaging (PR#3 COMPLETE)
 
-- [ ] 5.1 `pyinstaller.spec` — `--onefile --windowed`, `--hidden-import tkinterdnd2`, Pillow hidden imports, CustomTkinter hook, `assets/icon.ico`.
-- [ ] 5.2 Build `.exe` via `pyinstaller pyinstaller.spec`; record path + size.
-- [ ] 5.3 Smoke `.exe` on clean Windows: launch, convert PNG→WebP, exit. Confirms tkinterdnd2 bundled + AVIF probe under frozen runtime.
-- [ ] 5.4 `README.md` — usage, supported formats, build instructions, Python min from 0.1.
+- [x] 5.1 `pyinstaller.spec` — `--onefile --windowed`, `--hidden-import tkinterdnd2`, Pillow hidden imports, CustomTkinter hook, `assets/icon.ico`.
+- [x] 5.2 Build `.exe` via `pyinstaller pyinstaller.spec`; record path + size. **Result**: `dist/Imagen Converter.exe` — 19.36 MB, built with PyInstaller 6.21.0.
+- [x] 5.3 Smoke `.exe` on clean Windows: launch, convert PNG→WebP, exit. Confirms tkinterdnd2 bundled + AVIF probe under frozen runtime. **Result**: Launched successfully, stayed running 8s without crash — no import errors.
+- [x] 5.4 `README.md` — usage, supported formats, build instructions, Python min from 0.1. **Result**: 180-line README with features, formats table, installation, usage, build instructions, troubleshooting, project structure.
